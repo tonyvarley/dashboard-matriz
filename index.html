@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Itens Sem Fornecedores para Venda — Matriz</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17202a;--mut:#667;--acc:#0b6e4f;--red:#c0392b;--amb:#b7791f;--line:#dde3e8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#102a43;color:#fff;padding:16px 18px 10px;position:sticky;top:0;z-index:5}
+h1{font-size:20px;margin:0 0 2px}.sub{color:#bcd;font-size:13px;margin-bottom:12px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.filters input,.filters select{width:100%;padding:9px;border:0;border-radius:8px;font-size:14px}
+.filters label{font-size:12px;color:#bcd;display:block;margin-bottom:3px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px}
+button.alt{background:#334e68}nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+nav button{background:#243b53}nav button.on{background:var(--acc);font-weight:700}
+main{padding:16px;max-width:1280px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card .s{color:var(--mut);font-size:13px}.card .k{font-size:24px;font-weight:800;margin:4px 0}
+h2{font-size:18px;margin:22px 0 8px}h3{font-size:15px;margin:16px 0 6px}
+.sc{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eef3f6}.n{text-align:right;white-space:nowrap}tr.cl{cursor:pointer}tr.cl:hover{background:#f0f7f3}
+.bd{padding:2px 8px;border-radius:20px;color:#fff;font-size:12px;white-space:nowrap}
+.Crítico{background:var(--red)}.Atenção{background:var(--amb)}.Monitorar{background:#5d7a68}
+.alert{background:#fff8e1;border:1px solid #f0d48a;border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(140px,260px) 1fr 110px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bar .tr{background:#e5ebef;border-radius:6px;height:18px}.bar .fl{background:var(--acc);height:18px;border-radius:6px}
+.hide{display:none}.mut{color:var(--mut);font-size:13px}
+#panel{position:fixed;right:12px;top:12px;width:min(430px,94vw);max-height:92vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px #0003;padding:16px;display:none;z-index:9}
+#panel.on{display:block}#panel .x{float:right;cursor:pointer;font-size:22px}
+.chk label{display:block;padding:7px 0;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.card .k{font-size:20px}header{position:static}.bar{grid-template-columns:110px 1fr 90px}}
+@media print{header nav,.filters,.row{display:none}header{position:static}main{padding:0}}
+/* PRINCIPAL — fundo turquesa gradiente + cores intuitivas */
+#tab-p{background:linear-gradient(135deg,#0fb5ae 0%,#14c8c0 28%,#2dd4bf 52%,#22d3ee 78%,#0ea5b7 100%);
+background-size:220% 220%;animation:turq 14s ease infinite;border-radius:20px;padding:20px 18px 24px;
+box-shadow:0 18px 45px rgba(8,145,155,.35)}
+@keyframes turq{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+#tab-p h2{color:#fff;text-shadow:0 2px 10px rgba(0,70,80,.45);letter-spacing:.2px}
+#tab-p .card{background:rgba(255,255,255,.93);border:0;border-top:6px solid #0b6e4f;box-shadow:0 10px 26px rgba(0,80,90,.22);
+transition:transform .18s ease,box-shadow .18s ease}
+#tab-p .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,80,90,.30)}
+#tab-p .grid .card:nth-child(1){border-top-color:#c0392b}#tab-p .grid .card:nth-child(1) .k{color:#c0392b}
+#tab-p .grid .card:nth-child(2){border-top-color:#2563eb}#tab-p .grid .card:nth-child(2) .k{color:#2563eb}
+#tab-p .grid .card:nth-child(3){border-top-color:#7c3aed}#tab-p .grid .card:nth-child(3) .k{color:#7c3aed}
+#tab-p .grid .card:nth-child(4){border-top-color:#d97706}#tab-p .grid .card:nth-child(4) .k{color:#d97706}
+#tab-p .grid .card:nth-child(5){border-top-color:#db2777}#tab-p .grid .card:nth-child(5) .k{color:#db2777}
+#tab-p .grid .card:nth-child(6){border-top-color:#0891b2}#tab-p .grid .card:nth-child(6) .k{color:#0891b2}
+#tab-p .sc{border:0;box-shadow:0 10px 26px rgba(0,80,90,.20)}
+#tab-p th{background:linear-gradient(90deg,#0b6e4f,#0e9594);color:#fff}
+#tab-p tr.cl:hover{background:#e6fff8}
+#tab-p .alert{background:rgba(255,248,225,.96);box-shadow:0 8px 20px rgba(0,80,90,.18)}
+#tab-p .mut{color:#eafffb;text-shadow:0 1px 6px rgba(0,70,80,.5)}
+#tab-p select{border:2px solid #0e9594!important;font-weight:600}
+#tab-p button{background:linear-gradient(90deg,#0b6e4f,#14b8a6);box-shadow:0 6px 16px rgba(0,90,80,.30)}
+#tab-p button.alt{background:linear-gradient(90deg,#334e68,#0e7490)}
+#tab-p button:hover{filter:brightness(1.08)}
+@media(max-width:640px){#tab-p{padding:14px 10px 18px;border-radius:14px}}
+</style></head><body>
+<header>
+<h1>Itens Sem Fornecedores para Venda — Matriz</h1>
+<div class="sub" id="info"></div>
+<div class="filters">
+<div><label>Pesquisa por referência / código / descrição / aplicação</label><input id="qRef" placeholder="Ex.: 918B, roda livre, Hilux"></div>
+<div><label>Pesquisa por grupo (número ou nome)</label><input id="qGrp" placeholder="Ex.: 093 ou Rayton"></div>
+<div><label>Pesquisa por filial/loja</label><input id="qLoja" placeholder="Matriz"></div>
+<div><label>Custo por grupo/aba</label><select id="selGrp"></select></div>
+<div><label>Custo por loja</label><select id="selLoja"></select></div>
+<div><label>Arquivo de origem</label><select id="selArq"><option value="">Resumo + Base de itens</option><option value="resumo">Arquivo 1 — Resumo por grupo</option><option value="itens">Arquivo 2 — Base de itens (MODELO)</option></select></div>
+</div>
+<div class="row"><label><input type="checkbox" id="dup" checked> Remover duplicados</label>
+<button class="alt" id="clear">Limpar filtros</button><button class="alt" onclick="window.print()">Imprimir</button></div>
+<nav id="nav"></nav>
+</header>
+<main>
+<section id="tab-p"></section><section id="tab-de" class="hide"></section><section id="tab-g" class="hide"></section>
+<section id="tab-a" class="hide"></section><section id="tab-b" class="hide"></section>
+</main>
+<div id="panel"></div>
+<script>
+let GROUPS=null;
+let ITEMS=null;
+const $=s=>document.querySelector(s), R$=v=>"R$ "+(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}),
+n0=v=>(v||0).toLocaleString("pt-BR"), pc=v=>(100*(v||0)).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%",
+sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let tab="p";
+const TABS=[["p","🏠 PRINCIPAL"],["de","📋 DETALHAMENTO"],["g","📊 GRÁFICOS"],["a","🎯 AÇÃO"],["b","📁 ARQUIVOS / BASE"]];
+function tbl(head,rows){return `<div class="sc"><table><tr>${head.map(h=>`<th class="${h[1]?"n":""}">${h[0]}</th>`).join("")}</tr>${rows.map(r=>`<tr class="${r._cl?"cl":""}" ${r._g?`data-g="${r._g}"`:""} ${r._i!==undefined?`data-i="${r._i}"`:""}>${r.map((c,j)=>`<td class="${head[j]&&head[j][1]?"n":""}">${c}</td>`).join("")}</tr>`).join("")||'<tr><td colspan="9">Sem dados para os filtros atuais.</td></tr>'}</table></div>`}
+function level(list){let acc=0;const T=sum(list,x=>x.custo);return list.map(x=>{const before=T?acc/T:0;acc+=x.custo;return before<.5?"Crítico":before<.8?"Atenção":"Monitorar"})}
+function filt(){
+ const qr=$("#qRef").value.toLowerCase(),qg=$("#qGrp").value.toLowerCase(),ql=$("#qLoja").value.toLowerCase(),
+ sg=$("#selGrp").value,sl=$("#selLoja").value;
+ const lojaOk=!sl||sl==="MATRIZ", lojaSearchOk=!ql||"matriz".includes(ql);
+ let groups=GROUPS.filter(g=>(!sg||g.code===sg)&&(!qg||(g.code+" "+g.name).toLowerCase().includes(qg))&&lojaOk&&lojaSearchOk);
+ let items=ITEMS.filter(i=>(!sg||i.g===sg)&&(!qg||(i.g+" "+i.gn).toLowerCase().includes(qg))&&lojaOk&&lojaSearchOk&&
+   (!qr||(i.code+" "+i.ref+" "+i.desc+" "+i.app).toLowerCase().includes(qr)));
+ if($("#dup").checked){const seen=new Set();items=items.filter(i=>{const k=JSON.stringify(i);if(seen.has(k))return false;seen.add(k);return true})}
+ return{groups,items};
+}
+function groupAgg(groups,items){
+ return groups.map(g=>{const its=items.filter(i=>i.g===g.code);
+  return{...g,itens:its.length,un:sum(its,i=>i.q),valorItens:sum(its,i=>i.vt),semValor:its.filter(i=>i.vt===null).length,
+  top:its.slice().sort((a,b)=>(b.vt||0)-(a.vt||0))[0]}}).sort((a,b)=>b.custo-a.custo);
+}
+function bars(pairs){const m=Math.max(1,...pairs.map(p=>p[1]));return pairs.map(p=>`<div class="bar"><span>${esc(p[0])}</span><div class="tr"><div class="fl" style="width:${100*p[1]/m}%"></div></div><span class="n">${R$(p[1])}</span></div>`).join("")}
+function panelItem(i){const p=$("#panel");p.innerHTML=`<span class="x" onclick="document.querySelector('#panel').classList.remove('on')">×</span>
+<h3>${esc(i.code)} · ref. ${esc(i.ref)}</h3><p><b>${esc(i.desc)}</b></p>
+<p class="mut">Grupo ${i.g} · ${esc(i.gn)} · Matriz<br>Aplicação: ${esc(i.app||"—")}<br>Quantidade: ${n0(i.q)} ${esc(i.unit)} · Estado: ${esc(i.estado)} · Segmento: ${esc(i.seg)}<br>
+Valor unitário na base: ${i.vu===null?"⚠ SEM VALOR":R$(i.vu)}<br>Valor total na base: ${i.vt===null?"⚠ SEM VALOR (#VALUE! na planilha)":R$(i.vt)}</p>`;p.classList.add("on")}
+let lotSel="";
+const soldLots=()=>{try{return new Set(JSON.parse(localStorage.getItem("matriz-lotes-vendidos")||"[]"))}catch(e){return new Set()}};
+const soldPieces=()=>{try{return new Set(JSON.parse(localStorage.getItem("matriz-pecas-vendidas")||"[]"))}catch(e){return new Set()}};
+function toggleLot(code){const s=soldLots();if(s.has(code))s.delete(code);else s.add(code);
+ localStorage.setItem("matriz-lotes-vendidos",JSON.stringify([...s]));render()}
+function togglePiece(idx){const s=soldPieces();if(s.has(idx))s.delete(idx);else s.add(idx);
+ localStorage.setItem("matriz-pecas-vendidas",JSON.stringify([...s]));render()}
+function stateObj(){return{lotes:[...soldLots()],pecas:[...soldPieces()],
+ checklist:[0,1,2,3,4,5].map(k=>localStorage.getItem("matriz-chk-"+k)==="1"),salvoEm:new Date().toISOString()}}
+function applyState(o){localStorage.setItem("matriz-lotes-vendidos",JSON.stringify(o.lotes||[]));
+ localStorage.setItem("matriz-pecas-vendidas",JSON.stringify(o.pecas||[]));
+ (o.checklist||[]).forEach((v,k)=>localStorage.setItem("matriz-chk-"+k,v?"1":"0"));render()}
+function exportState(){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(stateObj(),null,2)],{type:"application/json"}));
+ a.download="marcacoes_venda_seletiva_matriz.json";a.click()}
+function importState(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{applyState(JSON.parse(t));
+ alert("Marcações importadas e salvas neste navegador.")}catch(e){alert("Arquivo de marcações inválido.")}})}
+function downloadWithState(){const seed="<script>try{var _s="+JSON.stringify(stateObj())+
+ ";if((localStorage.getItem('matriz-salvo-em')||'')<_s.salvoEm){localStorage.setItem('matriz-salvo-em',_s.salvoEm);localStorage.setItem('matriz-lotes-vendidos',JSON.stringify(_s.lotes));"+
+ "localStorage.setItem('matriz-pecas-vendidas',JSON.stringify(_s.pecas));"+
+ "_s.checklist.forEach(function(v,k){localStorage.setItem('matriz-chk-'+k,v?'1':'0')})}}catch(e){}<\/script>";
+ let html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+ html=html.replace("<script>",seed+"<script>");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
+ a.download="Dashboard_Itens_Sem_Fornecedores_Matriz_salvo.html";a.click()}
+function soldTotal(){const sold=soldLots(),sp=soldPieces();
+ return sum(GROUPS.filter(g=>sold.has(g.code)),g=>g.custo)+
+        sum(ITEMS.filter((i,idx)=>sp.has(idx)&&!sold.has(i.g)),i=>i.vt)}
+function lotSection(G,items){
+ const sold=soldLots(),sp=soldPieces(),totalAll=sum(GROUPS,g=>g.custo),
+ soldVal=Math.min(totalAll,soldTotal()),rest=Math.max(0,totalAll-soldVal);
+ const lots=G.map(g=>{const pecas=items.filter(i=>i.g===g.code);
+  const vendidas=pecas.filter(i=>sp.has(ITEMS.indexOf(i)));
+  return{...g,pecas,vendido:sold.has(g.code),pecasVendidas:vendidas.length,
+   valorVendidoPecas:sum(vendidas,i=>i.vt)}});
+ const sel=lots.find(g=>g.code===lotSel);
+ let h=`<h2>🛒 Venda seletiva por lote</h2>
+ <div class="grid">
+  <div class="card"><div class="s">Custo total dos lotes</div><div class="k">${R$(totalAll)}</div><div class="s">${GROUPS.length} lotes/grupos</div></div>
+  <div class="card"><div class="s">Já vendido e finalizado</div><div class="k" style="color:var(--acc)">${R$(soldVal)}</div><div class="s">${sold.size} lote(s) inteiro(s) · ${sp.size} peça(s) avulsa(s) marcada(s)</div></div>
+  <div class="card"><div class="s">Falta vender (vai diminuindo até zero)</div><div class="k" style="color:var(--red)">${R$(rest)}</div>
+  <div class="tr" style="background:#e5ebef;border-radius:6px;height:14px;margin-top:6px"><div style="background:var(--acc);height:14px;border-radius:6px;width:${totalAll?100*soldVal/totalAll:0}%"></div></div>
+  <div class="s">${pc(totalAll?soldVal/totalAll:0)} vendido</div></div>
+ </div>
+ <div class="row"><label>Filtrar por lote
+ <select id="selLote" style="padding:9px;border:1px solid var(--line);border-radius:8px">
+ <option value="">TODOS OS LOTES — ${R$(sum(lots,g=>g.custo))}</option>
+ ${lots.map(g=>`<option value="${g.code}" ${g.code===lotSel?"selected":""}>${g.vendido?"✅ VENDIDO · ":""}Lote ${g.code} · ${esc(g.name)} — ${n0(g.un)} peças · ${R$(g.custo)}</option>`).join("")}
+ </select></label></div>
+ <div class="row">
+ <span class="mut" style="color:#eafffb">💾 Marcações salvas automaticamente neste navegador.</span>
+ <button onclick="downloadWithState()">⬇ Baixar dashboard com marcações salvas</button>
+ <button class="alt" onclick="exportState()">Exportar marcações (backup)</button>
+ <label style="cursor:pointer"><button class="alt" onclick="document.getElementById('impState').click();return false">Importar marcações</button>
+ <input type="file" id="impState" accept=".json,application/json" style="display:none" onchange="importState(this)"></label>
+ </div>`;
+ if(sel){
+  h+=`<div class="card" style="margin:12px 0"><h3 style="margin-top:0">Lote ${sel.code} · ${esc(sel.name)} ${sel.vendido?'<span class="bd Monitorar">✅ VENDIDO E FINALIZADO</span>':""}</h3>
+  <p><b>${n0(sel.un)} peças</b> em ${n0(sel.itens)} itens listados (${n0(sel.skus)} SKUs no resumo) ·
+  Custo do lote: <b>${R$(sel.custo)}</b> · Venda de referência (custo + 26,5%): <b>${R$(sel.custo*1.265)}</b> ·
+  Valor total das peças na base: <b>${R$(sel.valorItens)}</b>${sel.semValor?` · ⚠ ${sel.semValor} peça(s) sem valor na base`:""}<br>
+  Peças já vendidas deste lote: <b>${sel.pecasVendidas}</b> (${R$(sel.valorVendidoPecas)}) ·
+  Falta vender deste lote: <b>${R$(sel.vendido?0:Math.max(0,sel.custo-sel.valorVendidoPecas))}</b></p>
+  <button onclick="toggleLot('${sel.code}')">${sel.vendido?"↩ Desfazer venda deste lote":"✅ Marcar lote inteiro como vendido e finalizado"}</button></div>
+  <h3>Peças do lote ${sel.code} — marque as peças vendidas</h3>
+  <p class="mut">O cliente não precisa levar o lote todo: marque no ☑ cada peça vendida e o valor dela sai do custo total, até chegar a zero.</p>
+  ${tbl([["Vendido ☑"],["Código"],["Ref."],["Aplicação"],["Descrição"],["Qtd. peças",1],["Valor unitário",1],["Valor total",1]],
+    sel.pecas.map(i=>{const idx=ITEMS.indexOf(i),v=sp.has(idx)||sel.vendido;
+     return Object.assign([`<input type="checkbox" ${v?"checked":""} ${sel.vendido?"disabled":""} onclick="event.stopPropagation();togglePiece(${idx})" style="width:20px;height:20px;cursor:pointer">`,
+      i.code,esc(i.ref),esc(i.app.slice(0,44)),(v?"✅ ":"")+esc(i.desc.slice(0,62)),n0(i.q),
+      i.vu===null?"⚠ SEM VALOR":R$(i.vu),i.vt===null?"⚠ SEM VALOR":R$(i.vt)],{_cl:1,_i:idx})}))}
+  <p class="mut">Total das peças listadas: <b>${n0(sel.un)} peças</b> · <b>${R$(sel.valorItens)}</b>. Peça marcada baixa o valor total dela; lote inteiro marcado baixa o custo oficial do lote: <b>${R$(sel.custo)}</b>.</p>`;
+ }else{
+  h+=tbl([["Lote"],["Qtd. peças",1],["Itens",1],["Custo do lote",1],["Venda ref. +26,5%",1],["Valor peças (base)",1],["Status"],["Ação"]],
+   lots.map(g=>[g.code+" · "+esc(g.name),n0(g.un),n0(g.itens),R$(g.custo),R$(g.custo*1.265),R$(g.valorItens),
+     g.vendido?'<span class="bd Monitorar">✅ Vendido e finalizado</span>':g.pecasVendidas?`<span class="bd Atenção">Parcial: ${g.pecasVendidas} peça(s) · ${R$(g.valorVendidoPecas)}</span>`:'<span class="bd Atenção">Disponível</span>',
+     `<button onclick="lotSel='${g.code}';render()">Ver peças</button> <button class="alt" onclick="toggleLot('${g.code}')">${g.vendido?"Desfazer":"Vendido ✓"}</button>`]));
+ }
+ return h;
+}
+function render(){
+ const{groups,items}=filt(),G=groupAgg(groups,items),lv=level(G);
+ const T=sum(G,g=>g.custo),un=sum(items,i=>i.q),skus=sum(G,g=>g.skus),valorItens=sum(items,i=>i.vt);
+ const topItem=items.slice().sort((a,b)=>(b.vt||0)-(a.vt||0))[0];
+ const sortedItems=items.slice().sort((a,b)=>(b.vt||0)-(a.vt||0));
+ let c80=0,n80=0;for(const i of sortedItems){c80+=i.vt||0;n80++;if(valorItens&&c80>=.8*valorItens)break}
+ $("#info").textContent=`${n0(items.length)} itens na base · ${G.length} grupos · filial Matriz · arquivo ITENS_SEM_FORNECEDORES_PARA_VENDA_-_MATRIZ.xlsx (data-base não informada)`;
+ // PRINCIPAL
+ $("#tab-p").innerHTML=`
+ <div class="grid">
+  <div class="card"><div class="s">Custo total em estoque parado (resumo por grupo)</div><div class="k">${R$(T)}</div><div class="s">Regra da planilha: vender a preço de custo + 26,5%<br>Falta vender: <b>${R$(Math.max(0,sum(GROUPS,g=>g.custo)-soldTotal()))}</b> de ${R$(sum(GROUPS,g=>g.custo))}</div></div>
+  <div class="card"><div class="s">Quantidade em unidades (base de itens)</div><div class="k">${n0(un)}</div><div class="s">${n0(items.length)} itens listados</div></div>
+  <div class="card"><div class="s">SKUs com estoque (resumo)</div><div class="k">${n0(skus)}</div><div class="s">${G.length} grupos sem fornecedor</div></div>
+  <div class="card"><div class="s">Filial/loja mais crítica</div><div class="k">Matriz</div><div class="s">${R$(T)} · 100% · ${n0(un)} un · ${n0(skus)} SKUs</div></div>
+  <div class="card"><div class="s">Grupo mais crítico</div><div class="k">${G[0]?G[0].code+" · "+esc(G[0].name):"—"}</div><div class="s">${G[0]?R$(G[0].custo)+" · "+pc(T?G[0].custo/T:0):""}</div></div>
+  <div class="card"><div class="s">Item mais crítico (valor na base de itens)</div><div class="k" style="font-size:18px">${topItem?esc(topItem.code)+" · "+esc(topItem.ref):"—"}</div><div class="s">${topItem?esc(topItem.desc.slice(0,70))+" · "+R$(topItem.vt):""}</div></div>
+ </div>
+ ${lotSection(G,items)}
+ <h2>Filiais em estado crítico</h2>
+ ${tbl([["Filial"],["Custo parado",1],["% do total",1],["Unidades",1],["SKUs",1],["Grupo que mais pesa"],["Nível"]],
+   [Object.assign(["Matriz",R$(T),pc(1),n0(un),n0(skus),G[0]?G[0].code+" · "+esc(G[0].name):"—",'<span class="bd Crítico">Crítico</span>'],{_cl:1})])}
+ <h2>Grupos mais críticos</h2>
+ ${(()=>{let acc=0;return tbl([["Grupo"],["Custo parado",1],["%",1],["% acumulado",1],["Filial líder"],["Unidades (base itens)",1],["SKUs (resumo)",1],["Nível"]],
+   G.slice(0,10).map((g,j)=>{acc+=g.custo;return Object.assign([g.code+" · "+esc(g.name),R$(g.custo),pc(T?g.custo/T:0),pc(T?acc/T:0),"Matriz",n0(g.un),n0(g.skus),`<span class="bd ${lv[j]}">${lv[j]}</span>`],{_cl:1,_g:g.code})}))})()}
+ <h2>Itens mais críticos</h2>
+ ${tbl([["Grupo"],["Código"],["Ref."],["Descrição"],["Filiais"],["Unidades",1],["Valor total (base itens)",1],["% do valor dos itens",1],["Ação sugerida"]],
+   sortedItems.slice(0,15).map(i=>Object.assign([i.g,i.code,esc(i.ref),esc(i.desc.slice(0,64)),"Matriz",n0(i.q),i.vt===null?"⚠ SEM VALOR":R$(i.vt),pc(valorItens?(i.vt||0)/valorItens:0),"Vender (custo + 26,5%)"],{_cl:1,_i:ITEMS.indexOf(i)})))}
+ <p class="mut">${n0(n80)} itens concentram 80% do valor total da base de itens filtrada.</p>`;
+ // DETALHAMENTO
+ const maxC=Math.max(1,...G.map(g=>g.custo)),maxI=Math.max(1,...G.map(g=>g.itens)),maxS=Math.max(1,...G.map(g=>g.skus));
+ const urg=G.map((g,j)=>({...g,lv:lv[j],score:100*(.6*g.custo/maxC+.2*g.itens/maxI+.2*g.skus/maxS)})).sort((a,b)=>b.score-a.score);
+ $("#tab-de").innerHTML=`
+ <h2>Grupos para eliminar estoque com urgência</h2><p class="mut">Score = 60% custo (resumo) + 20% nº de itens na base (filial única: Matriz) + 20% SKUs do resumo.</p>
+ ${tbl([["Grupo"],["Score",1],["Custo parado",1],["SKUs",1],["Itens na base",1],["Unidades",1],["Nível"],["Ação sugerida"]],
+   urg.map(g=>Object.assign([g.code+" · "+esc(g.name),g.score.toLocaleString("pt-BR",{maximumFractionDigits:1}),R$(g.custo),n0(g.skus),n0(g.itens),n0(g.un),`<span class="bd ${g.lv}">${g.lv}</span>`,"Vender a custo + 26,5%; oferta direta do lote"],{_cl:1,_g:g.code})))}
+ <h2>Por aba/grupo</h2>${tbl([["Grupo"],["Negociar / Vender"],["Custo (resumo)",1],["Valor (base itens)",1],["Diferença",1]],
+   G.map(g=>Object.assign([g.code+" · "+esc(g.name),esc(g.acao),R$(g.custo),R$(g.valorItens),R$(g.valorItens-g.custo)],{_cl:1,_g:g.code})))}
+ <h2>Loja / custo</h2>${tbl([["Loja"],["Custo parado",1],["% total",1]],[["Matriz",R$(T),pc(1)]])}
+ <h2>Unidades / SKUs</h2>${tbl([["Grupo"],["Unidades (base itens)",1],["SKUs (resumo)",1],["Itens listados",1]],
+   G.map(g=>Object.assign([g.code+" · "+esc(g.name),n0(g.un),n0(g.skus),n0(g.itens)],{_cl:1,_g:g.code})))}
+ <h2>Líderes em custo</h2><div class="grid">
+  <div class="card"><div class="s">Grupo líder</div><div class="k" style="font-size:19px">${G[0]?G[0].code+" · "+esc(G[0].name):"—"}</div><div class="s">${G[0]?R$(G[0].custo):""}</div></div>
+  <div class="card"><div class="s">Loja líder</div><div class="k">Matriz</div><div class="s">${R$(T)}</div></div>
+  <div class="card"><div class="s">Item líder</div><div class="k" style="font-size:19px">${topItem?esc(topItem.code):"—"}</div><div class="s">${topItem?R$(topItem.vt):""}</div></div></div>
+ <h2>10 maiores itens em custo (valor na base)</h2>
+ ${tbl([["#"],["Grupo"],["Código"],["Descrição"],["Unidades",1],["Valor total",1]],
+   sortedItems.slice(0,10).map((i,j)=>Object.assign([j+1,i.g,i.code,esc(i.desc.slice(0,70)),n0(i.q),R$(i.vt)],{_cl:1,_i:ITEMS.indexOf(i)})))}
+ <h2>10 maiores grupos em custo</h2>
+ ${tbl([["#"],["Grupo"],["Custo parado",1],["%",1]],G.slice(0,10).map((g,j)=>Object.assign([j+1,g.code+" · "+esc(g.name),R$(g.custo),pc(T?g.custo/T:0)],{_cl:1,_g:g.code})))}
+ <h2>Alertas automáticos</h2><div class="alert">
+ • 093 Rayton: ${ITEMS.filter(i=>i.g==="093"&&i.vt===null).length} itens sem valor na base (#VALUE!) — custo do resumo: ${R$((GROUPS.find(g=>g.code==="093")||{}).custo)}.<br>
+ • 927 Estamparia: consta no resumo (${R$((GROUPS.find(g=>g.code==="927")||{}).custo)}), mas sem bloco de itens identificado na aba MODELO.<br>
+ • Resumo e base de itens divergem em custo, SKUs e unidades — conferir qual base vale antes de ofertar.<br>
+ • Sem dados de giro/vendas, comprador, margem real ou data de entrada: não dá para afirmar remanejamento seguro.</div>
+ <h2>Onde agir primeiro: Grupo × Loja</h2>
+ ${tbl([["Grupo"],["Loja"],["Custo parado",1]],G.slice(0,5).map(g=>Object.assign([g.code+" · "+esc(g.name),"Matriz",R$(g.custo)],{_cl:1,_g:g.code})))}`;
+ // GRÁFICOS
+ $("#tab-g").innerHTML=`
+ <h2>Custo por grupo (resumo)</h2><div class="card">${bars(G.slice(0,15).map(g=>[g.code+" "+g.name,g.custo]))}</div>
+ <h2>Custo por loja</h2><div class="card">${bars([["Matriz",T]])}</div>
+ <h2>Mapa de calor Grupo × Loja</h2><p class="mut">Filial única (Matriz): a intensidade é o custo de cada grupo nela.</p>
+ <div class="card">${bars(G.slice(0,10).map(g=>[g.code+" × Matriz",g.custo]))}</div>
+ <h2>Curva ABC dos itens (base de itens)</h2><div class="card">${bars(sortedItems.slice(0,15).map(i=>[i.code+" "+i.ref,i.vt||0]))}
+ <p class="mut">${n0(n80)} itens = 80% do valor dos itens filtrados.</p></div>
+ <h2>Preço de venda sugerido</h2><div class="alert">A planilha indica “Preço custo + 26,5%” para todos os grupos. Sobre o custo do resumo filtrado, o valor de venda de referência seria <b>${R$(T*1.265)}</b>. Confirmar margem vigente antes de anunciar.</div>
+ <div class="alert">⚠ Sem campos de última entrada, ano de inclusão, comprador ou margem real na planilha — gráficos de envelhecimento, comprador e margem abaixo do limite não foram apresentados para não parecerem confiáveis.</div>`;
+ // AÇÃO
+ $("#tab-a").innerHTML=`
+ <h2>O que fazer</h2><p class="mut">Todos os grupos estão marcados “Vender” e “sem fornecedor: sim” na planilha. Bloquear recompra desses grupos.</p>
+ ${tbl([["Grupo"],["Custo parado",1],["Venda ref. custo+26,5%",1],["Ação"],["Como fazer"]],
+   G.slice(0,10).map(g=>Object.assign([g.code+" · "+esc(g.name),R$(g.custo),R$(g.custo*1.265),"Oferta direta do lote / liquidar","Anunciar por aplicação do produto; lote fechado para oficina/loja do segmento"],{_cl:1,_g:g.code})))}
+ <h2>Quando fazer (cronograma em dias úteis)</h2><div class="card chk" id="chk">
+ ${["Dia 1–2: validar divergência resumo × base de itens e preço de venda","Dia 2–3: corrigir os itens sem valor do grupo 093 Rayton","Dia 3–5: ofertar os 5 maiores grupos a oficinas/lojas do segmento","Semana 2: anunciar itens líderes em marketplaces e WhatsApp","Semana 2: vitrine/balcão da Matriz com os lotes","Semana 3: revisar o que não girou e ajustar condição do lote"].map((t,j)=>`<label><input type="checkbox" data-k="${j}"> ${t}</label>`).join("")}
+ </div>
+ <h2>Vendas e marketing</h2><div class="card"><ul>
+ <li>Oferta da semana por grupo, sempre por aplicação (ex.: Hilux, Scania, F-1000), não só por código interno.</li>
+ <li>Vitrine/balcão da Matriz, WhatsApp de oficinas e marketplaces, com foto da peça — a base traz marcações “FOTO” em ${ITEMS.filter(i=>i.foto).length} itens.</li>
+ <li>Incentivo a vendedores sobre os grupos críticos, validando desconto com a margem e o preço de venda.</li>
+ <li>Sem dados de vendas/giro na planilha: confirmar giro antes de remanejar ou baixar preço.</li></ul></div>`;
+ document.querySelectorAll("#chk input").forEach(c=>{c.checked=localStorage.getItem("matriz-chk-"+c.dataset.k)==="1";
+  c.onchange=()=>localStorage.setItem("matriz-chk-"+c.dataset.k,c.checked?"1":"0")});
+ // ARQUIVOS / BASE
+ $("#tab-b").innerHTML=`
+ <h2>Arquivo 1 × Arquivo 2</h2><p class="mut">Arquivo 1 = aba “SEM FOR - MATRIZ” (resumo por grupo). Arquivo 2 = aba “MODELO” (base de itens).</p>
+ ${tbl([["Grupo"],["Custo Arquivo 1",1],["SKUs Arquivo 1",1],["Valor Arquivo 2",1],["Itens Arquivo 2",1],["Unidades Arquivo 2",1]],
+   G.map(g=>Object.assign([g.code+" · "+esc(g.name),R$(g.custo),n0(g.skus),R$(g.valorItens),n0(g.itens),n0(g.un)],{_cl:1,_g:g.code})))}
+ <h2>Exportações CSV</h2><div class="row">
+ <button onclick="expFiltrado()">Exportar CSV filtrado</button>
+ <button onclick="expTop80()">Top 80% do custo — plano de ação</button>
+ <button onclick="expSemValor()">Itens sem descrição/valor</button></div>
+ <h2>Base completa (itens filtrados)</h2><p class="mut">Mostrando até 400 linhas na tela; a exportação CSV leva todas as ${n0(items.length)}.</p>
+ ${tbl([["Grupo"],["Código"],["Ref."],["Aplicação"],["Descrição"],["Qtd",1],["Valor unit.",1],["Valor total",1],["Estado"]],
+   items.slice(0,400).map(i=>Object.assign([i.g,i.code,esc(i.ref),esc(i.app.slice(0,42)),esc(i.desc.slice(0,58)),n0(i.q),i.vu===null?"⚠ SEM VALOR":R$(i.vu),i.vt===null?"⚠ SEM VALOR":R$(i.vt),esc(i.estado)],{_cl:1,_i:ITEMS.indexOf(i)})))}`;
+ document.querySelectorAll("tr[data-g]").forEach(r=>r.onclick=()=>{$("#selGrp").value=r.dataset.g;render()});
+ document.querySelectorAll("tr[data-i]").forEach(r=>r.onclick=()=>panelItem(ITEMS[+r.dataset.i]));
+ const sl=$("#selLote");if(sl)sl.onchange=()=>{lotSel=sl.value;render()};
+ TABS.forEach(([id])=>$("#tab-"+id).classList.toggle("hide",id!==tab));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+}
+function csv(name,rows){const txt="\ufeff"+rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(";")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"}));a.download=name;a.click()}
+function expFiltrado(){const{items}=filt();csv("itens_filtrados_matriz.csv",[["Grupo","Nome grupo","Codigo","Referencia","Aplicacao","Descricao","Quantidade","Valor unit","Valor total","Estado"],
+ ...items.map(i=>[i.g,i.gn,i.code,i.ref,i.app,i.desc,i.q,i.vu??"",i.vt??"",i.estado])])}
+function expTop80(){const{groups,items}=filt(),G=groupAgg(groups,items),T=sum(G,g=>g.custo);let acc=0;const rows=[["Grupo","Nome","Custo parado","Venda ref custo+26,5%","Responsavel","Prazo","Status"]];
+ for(const g of G){if(acc>=.8*T)break;acc+=g.custo;rows.push([g.code,g.name,g.custo,(g.custo*1.265).toFixed(2),"","",""])}csv("top80_plano_acao_matriz.csv",rows)}
+function expSemValor(){const{items}=filt();csv("itens_sem_descricao_valor_matriz.csv",[["Grupo","Codigo","Referencia","Descricao","Quantidade","Valor total","Completar descricao","Preco de venda"],
+ ...items.filter(i=>i.vt===null||i.desc.includes("SEM DESCRIÇÃO")).map(i=>[i.g,i.code,i.ref,i.desc,i.q,i.vt??"","",""])])}
+// Dados carregados de dados.json (mesma pasta).
+// Para atualizar o dashboard, edite apenas o dados.json — nao mexa no HTML.
+function init(){
+// seletores TODOS/TODAS (opções sempre disponíveis)
+$("#selGrp").innerHTML=`<option value="">TODOS — ${R$(sum(GROUPS,g=>g.custo))}</option>`+
+ GROUPS.slice().sort((a,b)=>b.custo-a.custo).map(g=>`<option value="${g.code}">${g.code} · ${esc(g.name)} — ${R$(g.custo)}</option>`).join("");
+$("#selLoja").innerHTML=`<option value="">TODAS — ${R$(sum(GROUPS,g=>g.custo))}</option><option value="MATRIZ">Matriz — ${R$(sum(GROUPS,g=>g.custo))}</option>`;
+$("#nav").innerHTML=TABS.map(([id,label])=>`<button data-t="${id}">${label}</button>`).join("");
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+["qRef","qGrp","qLoja","selGrp","selLoja","selArq","dup"].forEach(id=>$("#"+id).addEventListener("input",render));
+$("#clear").onclick=()=>{["qRef","qGrp","qLoja"].forEach(id=>$("#"+id).value="");$("#selGrp").value="";$("#selLoja").value="";$("#selArq").value="";$("#dup").checked=true;render()};
+render();
+}
+fetch("dados.json").then(function(r){if(!r.ok)throw new Error("dados.json nao encontrado (HTTP "+r.status+")");return r.json()}).then(function(d){GROUPS=d.groups;ITEMS=d.items;init()}).catch(function(e){document.querySelector("#tab-p").innerHTML='<div class="alert"><b>Nao foi possivel carregar os dados.</b><br>Este dashboard precisa do arquivo <b>dados.json</b> na mesma pasta (index.html + dados.json). '+e.message+'</div>';document.querySelector("#info").textContent="Erro ao carregar dados.json";});
+</script></body></html>
